@@ -92,8 +92,7 @@ Quiz-Portal/
 ├── question-service/
 ├── quiz-service/
 ├── frontend/
-├── database/
-│   ├── authdb.sql
+├── database/ 
 │   ├── questiondb.sql
 │   └── quizdb.sql
 │
