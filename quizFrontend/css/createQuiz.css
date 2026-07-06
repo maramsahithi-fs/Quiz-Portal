@@ -1,0 +1,45 @@
+* {
+    margin : 0px;
+    padding : 0px;
+}
+
+body {
+    background : linear-gradient(135deg , #4facfe,#00f2fe);
+    min-height : 100vh;
+    font-family :'Segoe UI', sans-serif ;
+}
+
+.card {
+    overflow : hidden;
+    transition : 0.3s;
+}
+
+.card:hover {
+    transform : translateY(-10px);
+    box-shadow : 0 20px 45px rgba(0,0,0,.25); 
+}
+
+.card-header {
+    background : linear-gradient(135deg , #0d6efd,#3b82f6);
+}
+
+.input-group-text {
+    background : #0d6efd;
+    color : white;
+    border : none;
+}
+
+.form-control , .form-select {
+    height : 50px;
+}
+
+.btn {
+    height : 55px;
+    font-size : 18px;
+    font-weight : 600;
+    border-radius : 12px;
+}
+
+.btn:hover {
+    transform : scale(1.02);
+}

@@ -1,0 +1,40 @@
+* {
+    margin : 0px;
+    padding : 0px;
+}
+
+body {
+    background : #f5f7fb;
+    font-family :'Segoe UI',sans-serif;
+}
+
+.modal-header h5 {
+    text-align : center;
+}
+
+.option-card {
+    border : none;
+    border-radius : 20px;
+    transition : 0.3s;
+}
+
+.option-card:hover {
+    transform : translateY(-10px); 
+    box-shadow : 0 20px 40px rgba(0,0,0,.2);
+}
+
+.option-card i {
+    transition: 0.3s;
+}
+
+.option-card:hover i{
+    transform : scale(1.2);
+}
+
+.card-body {
+    padding : 40px;
+}
+
+.navbar {
+    padding : 15px;
+}

@@ -1,0 +1,31 @@
+* {
+    margin : 0px;
+    padding : 0px;
+}
+
+body {
+    background: #f5f7fb ;
+}
+
+.question-card {
+    border : none;
+    border-radius : 15px;
+    margin-bottom : 30px;
+    transition : 0.3s;
+}
+
+.question-card:hover {
+    transform : translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.option {
+    margin : 12px 0px;
+    padding : 12px;
+    border-radius : 10px;
+    cursor : pointer;
+}
+
+.option:hover {
+    background :#eef4ff;
+}

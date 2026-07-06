@@ -1,0 +1,22 @@
+* {
+    margin : 0px;
+    padding : 0px;
+}
+
+body {
+    background : #f5f7fa;
+}
+
+.card {
+    border : none;
+    border-radius: 15p;
+    transition : 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.start-btn {
+    width : 100%;
+}
