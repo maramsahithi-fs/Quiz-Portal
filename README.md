@@ -91,7 +91,7 @@ Quiz-Portal/
 ├── auth-service/
 ├── question-service/
 ├── quiz-service/
-├── frontend/
+├── quizFrontend/
 ├── database/ 
 │   ├── questiondb.sql
 │   └── quizdb.sql
@@ -152,7 +152,7 @@ After all services are running, open the frontend.
 Example:
 
 ```
-frontend/login.html
+quizFrontend/login.html
 ```
 
 using Live Server.
