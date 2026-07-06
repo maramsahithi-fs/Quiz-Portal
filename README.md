@@ -108,6 +108,7 @@ Install the following before running the project:
 - Java 21
 - Maven
 - MySQL
+- PostMan
 - Eclipse / IntelliJ IDEA
 - Git
 
