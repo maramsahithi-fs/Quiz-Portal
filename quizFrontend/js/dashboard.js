@@ -16,7 +16,7 @@ if(username) {
     document.getElementById("username").innerText = username;
 }
 
-document.querySelector("#username").innerHTML = "Player";
+document.querySelector("#username").innerHTML =  username;
 
 function logout() {
     const logoutModal = new bootstrap.Modal(document.getElementById("logoutModal"));
@@ -47,4 +47,12 @@ function confirmLogout() {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
     window.location.href = "login.html";
+}
+
+function openResults() {
+    window.location.href = "myResults.html";
+}
+
+function viewMyQuizzes() {
+    window.location.href = "myQuizzes.html";
 }

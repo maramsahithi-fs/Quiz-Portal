@@ -7,7 +7,7 @@ public class QuizDto {
 
 	String categoryName;
 	int numQuestions;
-	String title;
+	String title; 
 	
 	public String getCategoryName() {
 		return categoryName;
@@ -27,6 +27,5 @@ public class QuizDto {
 	public void setTitle(String title) {
 		this.title = title;
 	}
-	
-	
+ 
 }

@@ -59,9 +59,19 @@ public class JwtFilter implements GlobalFilter {
 			return exchange.getResponse().setComplete();
 		}
 		
+		String username = jwtUtil.extractUsername(token);
+		
 		System.out.println("Method = " + exchange.getRequest().getMethod());
 		System.out.println("Path = " + exchange.getRequest().getURI().getPath());
 		System.out.println("Username = " + jwtUtil.extractUsername(token));
-		return chain.filter(exchange);
+		
+		ServerWebExchange modifiedExchange = exchange.mutate()
+				.request(
+						exchange.getRequest().mutate()
+						.header("username", username)
+						.build())
+				.build();
+		
+		return chain.filter(modifiedExchange);
 	}
 }

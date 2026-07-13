@@ -17,6 +17,7 @@ form.addEventListener("submit" , async function(e) {
 	if(response.ok) {
 		const token = await response.text();
 		localStorage.setItem("token" , token);
+		localStorage.setItem("username" , user.usernameOrEmail);
 		alert("Login Successfull"); 
 		window.location.href = "dashboard.html" ;
 	}

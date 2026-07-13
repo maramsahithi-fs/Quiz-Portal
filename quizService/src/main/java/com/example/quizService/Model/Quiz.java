@@ -21,6 +21,8 @@ public class Quiz {
 	
 	@ElementCollection
 	private List<Integer> questionIds;
+	
+	private String createdBy;
 
 	public int getId() {
 		return id;
@@ -44,6 +46,14 @@ public class Quiz {
 
 	public void setQuestionIds(List<Integer> questionIds) {
 		this.questionIds = questionIds;
+	}
+
+	public String getCreatedBy() {
+		return createdBy;
+	}
+
+	public void setCreatedBy(String createdBy) {
+		this.createdBy = createdBy;
 	}
  
 	

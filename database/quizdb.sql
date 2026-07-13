@@ -16,6 +16,31 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Table structure for table `quiz`
+--
+
+DROP TABLE IF EXISTS `quiz`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `quiz` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `created_by` varchar(255) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `quiz`
+--
+
+LOCK TABLES `quiz` WRITE;
+/*!40000 ALTER TABLE `quiz` DISABLE KEYS */;
+INSERT INTO `quiz` VALUES (1,'Aazu','Springer1');
+/*!40000 ALTER TABLE `quiz` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `quiz_question_ids`
 --
 
@@ -36,8 +61,36 @@ CREATE TABLE `quiz_question_ids` (
 
 LOCK TABLES `quiz_question_ids` WRITE;
 /*!40000 ALTER TABLE `quiz_question_ids` DISABLE KEYS */;
-INSERT INTO `quiz_question_ids` VALUES (1,12),(1,7),(1,13),(1,8),(1,2),(2,7),(2,10),(2,15),(2,1),(2,3);
+INSERT INTO `quiz_question_ids` VALUES (1,47),(1,44),(1,46),(1,48);
 /*!40000 ALTER TABLE `quiz_question_ids` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `users` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `username` varchar(255) DEFAULT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `role` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `users`
+--
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES (1,'Sudo','sudo@gmail.com','$2a$10$xyrXVsxQy/Imr0akFDqJsusEJnfYA5xaiiB8zi89QowPNI/qL9Vfe','USER'),(2,'Aazu','aazu@gmail.com','$2a$10$FcnjYIad4Ysz3CQmEbkcveiTIJa8PxoG8eicATApYKVkTKTT.ls5q','USER'),(3,'Sanjay','sanjay@gmail.com','$2a$10$okz1nx/4j.718B7hmPZkSuQ8Og58fmXgMliRuY9mGKmfO9xlZ4jJu','USER');
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -49,4 +102,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-07-06 17:41:18
+-- Dump completed on 2026-07-13 15:39:51

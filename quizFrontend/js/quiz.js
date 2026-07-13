@@ -94,13 +94,15 @@ async function submitQuiz(e) {
         }
     });
 
+    const username = localStorage.getItem("username");
     const response = await fetch(
         `http://localhost:8765/quizservice/quiz/submit/${quizId}`,
         {
             method : "POST",
             headers : {
                 "Content-Type" : "application/json",
-                Authorization : "Bearer " + token
+                Authorization : "Bearer " + token,
+                "Username" : username
             },
             body : JSON.stringify(responses)
         }

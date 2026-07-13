@@ -19,6 +19,7 @@ This project demonstrates a microservices-based architecture with secure authent
 ### Quiz Management
 - Create Quiz
 - View All Quizzes
+- Browse Available Quizzes
 - Start Quiz
 - Submit Quiz
 - Instant Score Calculation
@@ -29,10 +30,17 @@ This project demonstrates a microservices-based architecture with secure authent
 - Difficulty Levels
 - Random Question Generation
 
+### Result Management
+- Automatic Result Storage
+- View Current Quiz Result
+- View Previous Quiz Attempts
+- User-specific Result History
+
 ### Frontend
 - Responsive Dashboard
 - Create Quiz Page
-- View Quizzes Page
+- My Quizzes Page
+- My Results Page
 - Quiz Attempt Page
 - Bootstrap UI
 - JavaScript Fetch API Integration
@@ -48,14 +56,14 @@ This project demonstrates a microservices-based architecture with secure authent
                     ▼
               API Gateway (8765)
                     │
-     ┌──────────────┼──────────────┐
-     ▼              ▼              ▼
-Auth Service   Question Service   Quiz Service
-                    │
-                    ▼
-                 MySQL Databases
+     ┌──────────────┼──────────────┬──────────────┐
+     ▼              ▼              ▼              ▼
+Auth Service   Question Service   Quiz Service   Result Service
+                    │                  │               │
+                    └──────────────┬───└───────────────┘
+                                   ▼                   
+                              MySQL Databases
 ```
-
 ---
 
 # Tech Stack
@@ -89,16 +97,18 @@ Quiz-Portal/
 │
 ├── api-gateway/
 ├── auth-service/
-├── question-service/
-├── quiz-service/
+├── service-registryy/
+├── questionService/
+├── quizService/
+├── resultService/
 ├── quizFrontend/
 ├── database/ 
 │   ├── questiondb.sql
-│   └── quizdb.sql
+│   ├── quizdb.sql
+│   └── resultdb.sql
 │
 └── README.md
 ```
-
 ---
 
 # Prerequisites
@@ -108,7 +118,6 @@ Install the following before running the project:
 - Java 21
 - Maven
 - MySQL
-- PostMan
 - Eclipse / IntelliJ IDEA
 - Git
 
@@ -121,6 +130,7 @@ Create the following databases:
 ```sql 
 CREATE DATABASE questiondb;
 CREATE DATABASE quizdb;
+CREATE DATABASE resultdb;
 ```
 
 Import the SQL files from the **database** folder.
@@ -147,13 +157,14 @@ Start the services in the following order:
 3. Auth Service
 4. Question Service
 5. Quiz Service
+6. Result Service
 
 After all services are running, open the frontend.
 
 Example:
 
 ```
-quizFrontend/login.html
+frontend/login.html
 ```
 
 using Live Server.
@@ -166,10 +177,12 @@ using Live Server.
 2. Login using your credentials.
 3. Access the Dashboard.
 4. Create a Quiz.
-5. View Available Quizzes.
-6. Start a Quiz.
-7. Submit Answers.
-8. View Your Score.
+5. View Your Quizzes.
+6. Browse Available Quizzes.
+7. Start a Quiz.
+8. Submit Answers.
+9. View Your Score.
+10. Review Previous Quiz Results.
 
 ---
 
@@ -186,19 +199,39 @@ Protected Endpoints:
 
 - Dashboard
 - Create Quiz
+- My Quizzes
 - View Quizzes
 - Start Quiz
 - Submit Quiz
+- My Results
 
 ---
 
 ## Acknowledgements 
 
-The initial version of this project was inspired by the YouTube tutorial by **<Telusko>**.
+The initial version of this project was inspired by the YouTube tutorial by **<Telusko>**. 
 
-The tutorial was used to learn the basic microservices architecture.
+The tutorial served as a foundation for understanding Spring Boot Microservices.
 
-The current project has been significantly extended with new backend features, frontend development, authentication, security, and UI improvements.
+This project has been significantly extended into a complete Quiz Portal by independently implementing numerous additional features, including:
+
+- JWT Authentication
+- Spring Cloud API Gateway
+- Eureka Service Discovery
+- Result Service Microservice
+- Quiz Ownership (User-specific quizzes)
+- My Results (Quiz History)
+- Responsive Frontend using HTML, CSS, Bootstrap, and JavaScript
+- Secure Protected Routes
+- Quiz Creation Interface
+- Dashboard UI
+- Improved User Experience
+- MySQL Database Integration
+- RESTful APIs using Spring Boot
+- OpenFeign Communication between Microservices
+- Various backend and frontend improvements
+
+This repository is intended as a learning and portfolio project and continues to evolve with new features.
 
 I independently extended the project by implementing several additional features, including:
 
@@ -243,6 +276,12 @@ This project has evolved beyond the original tutorial and is being continuously 
 
 ---
 
+### My Quizzes
+
+![My Quizzes](screenshots/myQuizzes.jpeg)
+
+---
+
 ### View Quizzes
 
 ![View Quizzes](screenshots/viewQuizzes.jpeg)
@@ -261,19 +300,22 @@ This project has evolved beyond the original tutorial and is being continuously 
 
 ---
 
+### My Results
+
+![My Results](screenshots/myResults.jpeg)
+
+---
+
 # Future Improvements
-
-- Result Service
-- User-wise Quiz History
+ 
 - Leaderboard
-- Timer
+- Quiz Timer 
+- User Profile Management
+- Admin Dashboard
+- Quiz Analytics  
 - Pagination
-- Admin Panel
-- Profile Management
-- Quiz Categories
-- Search & Filter
 - Dark Mode
-
+- Docker Deployment 
 ---
 
 # Contributing
